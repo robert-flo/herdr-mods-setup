@@ -47,12 +47,20 @@ Cada ejecución:
 2. Instala Mentions y Pilot como symlinks; Inbox y Chats con sus propios
    instaladores.
 3. Fusiona atajos nuevos sin pisar los que ya existan.
-4. Añade el directorio del shim `hc` al `PATH` en `~/.bashrc`, `~/.zshrc` y/o
-   `~/.config/fish/config.fish` (bloque gestionado).
-5. Instala o actualiza Plannotator si hay una versión nueva.
-6. Activa el layout `herdr-t3` si no lo está.
-7. Verifica cada mod con `herdr-app check` y escribe el resultado en
+4. Añade los directorios del shim `hc` y de `~/.local/bin` al `PATH` en
+   `~/.bashrc`, `~/.zshrc` y/o `~/.config/fish/config.fish` (bloque gestionado).
+5. En Linux instala dos shims en `~/.local/bin`:
+   - `pbcopy` → `wl-copy` (o `xclip`/`xsel`) para el portapapeles.
+   - `osascript` → `notify-send` para las notificaciones (ignora en silencio
+     lo que no sabe hacer, como el sonido JXA).
+6. Instala o actualiza Plannotator si hay una versión nueva.
+7. Activa el layout `herdr-t3` si no lo está.
+8. Verifica cada mod con `herdr-app check` y escribe el resultado en
    `~/.local/share/herdr-mods/state.json`.
+
+Los shims solo se crean en Linux y solo si no existen o cambiaron; en macOS no
+tocan nada. `pbcopy` necesita `wl-copy`, `xclip` o `xsel`, y las notificaciones
+necesitan `notify-send`.
 
 ## Actualizaciones automáticas
 
@@ -98,6 +106,10 @@ de ejemplos de 0 a 1.
 
 - Los mods están pensados originalmente para macOS: algunas acciones concretas
   usan `open`/`sips`. En Linux el resto (paneles, navegación, atajos y
-  verificación `herdr-app check`) funciona.
+  verificación `herdr-app check`) funciona, y los shims cubren portapapeles y
+  notificaciones. El Apéndice B del tutorial resume qué sí y qué no.
+- Ojo: un shim `osascript`/`pbcopy` en el `PATH` puede confundir a programas que
+  detectan macOS por la presencia de esos binarios. Aquí solo se crean en
+  Linux, donde no existen de forma nativa.
 - Plannotator se instala desde el instalador oficial de
   `https://plannotator.ai/install.sh`, nunca desde una copia propia.

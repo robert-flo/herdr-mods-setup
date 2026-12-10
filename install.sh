@@ -170,23 +170,32 @@ merge_keys() {
 }
 
 # Bloque gestionado de PATH en los rc de los shells presentes.
-PATH_DIR="$HOME_DIR/.local/share/herdr-chats/bin"
+# El shim de hc va primero; ~/.local/bin trae los shims de pbcopy/osascript.
+PATH_DIRS=("$HOME_DIR/.local/share/herdr-chats/bin" "$HOME_DIR/.local/bin")
 install_shell_path() {
   env_dir="$HOME_DIR/.config/herdr-mods-setup"
   mkdir -p "$env_dir"
-  cat > "$env_dir/env.sh" <<EOF
-# Generado por herdr-mods-setup. No editar a mano.
+  {
+    echo "# Generado por herdr-mods-setup. No editar a mano."
+    for d in "${PATH_DIRS[@]}"; do
+      cat <<EOF
 case ":\$PATH:" in
-  *":$PATH_DIR:"*) ;;
-  *) export PATH="$PATH_DIR:\$PATH" ;;
+  *":$d:"*) ;;
+  *) export PATH="$d:\$PATH" ;;
 esac
 EOF
-  cat > "$env_dir/env.fish" <<EOF
-# Generado por herdr-mods-setup. No editar a mano.
-if not contains -- "$PATH_DIR" \$PATH
-    set -gx PATH "$PATH_DIR" \$PATH
+    done
+  } > "$env_dir/env.sh"
+  {
+    echo "# Generado por herdr-mods-setup. No editar a mano."
+    for d in "${PATH_DIRS[@]}"; do
+      cat <<EOF
+if not contains -- "$d" \$PATH
+    set -gx PATH "$d" \$PATH
 end
 EOF
+    done
+  } > "$env_dir/env.fish"
 
   begin="# >>> herdr-mods-setup >>>"
   end="# <<< herdr-mods-setup <<<"
@@ -213,6 +222,63 @@ EOF
     } >> "$fishrc"
     log "  PATH añadido a $fishrc"
   fi
+}
+
+# Escribe un shim ejecutable solo si cambió (idempotente). Lee el contenido de stdin.
+write_shim() {
+  path="$1" mode="$2"
+  tmp="$(mktemp)"
+  cat > "$tmp"
+  chmod "$mode" "$tmp"
+  if [ -f "$path" ] && cmp -s "$tmp" "$path"; then
+    rm -f "$tmp"
+    return 0
+  fi
+  backup_path "$path"
+  mkdir -p "$(dirname "$path")"
+  mv "$tmp" "$path"
+  log "  shim instalado: $path"
+}
+
+# En Linux, los mods llaman a binarios de macOS. Dos shims bastan para lo común:
+# pbcopy (portapapeles) y osascript (solo notificaciones).
+install_linux_shims() {
+  [ "$(uname -s)" = "Linux" ] || return 0
+  log "== Shims de Linux (pbcopy, osascript)"
+  bin="$HOME_DIR/.local/bin"
+
+  write_shim "$bin/pbcopy" 755 <<'SHIM'
+#!/usr/bin/env bash
+# pbcopy para Linux: stdin al portapapeles (Wayland o X11).
+set -eu
+if command -v wl-copy >/dev/null 2>&1; then exec wl-copy "$@"; fi
+if command -v xclip  >/dev/null 2>&1; then exec xclip -selection clipboard "$@"; fi
+if command -v xsel   >/dev/null 2>&1; then exec xsel --clipboard --input "$@"; fi
+echo "pbcopy: no hay wl-copy, xclip ni xsel" >&2
+exit 1
+SHIM
+
+  write_shim "$bin/osascript" 755 <<'SHIM'
+#!/usr/bin/env bash
+# osascript mínimo para Linux: "display notification" vía notify-send.
+# Ignora en silencio lo que no puede hacer (p. ej. JXA para sonido).
+set -u
+script=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -e) script+="${2:-}"$'\n'; shift 2 ;;
+    -l) shift 2 ;;
+    *) shift ;;
+  esac
+done
+if [[ $script =~ display[[:space:]]+notification[[:space:]]+\"(([^\"\\]|\\.)*)\"[[:space:]]+with[[:space:]]+title[[:space:]]+\"(([^\"\\]|\\.)*)\" ]]; then
+  body=${BASH_REMATCH[1]}; title=${BASH_REMATCH[3]}
+  body=$(printf '%s' "$body" | sed 's/\\"/"/g; s/\\\\/\\/g')
+  title=$(printf '%s' "$title" | sed 's/\\"/"/g; s/\\\\/\\/g')
+  command -v notify-send >/dev/null 2>&1 && notify-send --app-name=Herdr "$title" "$body"
+fi
+exit 0
+SHIM
 }
 
 # --- instaladores -----------------------------------------------------------
@@ -454,6 +520,7 @@ main() {
   install_mentions
   install_chats
   install_pilot
+  install_linux_shims
   [ "$DO_PLANNOTATOR" = 0 ] || install_plannotator
   install_inbox
   switch_layout

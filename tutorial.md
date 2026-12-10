@@ -52,6 +52,7 @@ Dos ideas que explican casi todo:
 | **Pasos** | la secuencia exacta |
 | **Resultado** | qué ves al terminar |
 | **Variantes** | las opciones de diseño que cubre ese flujo |
+| **Ojo (Linux)** | el flujo existe pero esa acción puntual no está disponible en Linux: se dice por qué y cuál es el sustituto que sí funciona |
 | **Ojo** | errores típicos o límites reales |
 
 ### Referencia rápida de estado
@@ -343,8 +344,20 @@ terminal del peer.
 - La card de Inbox muestra un badge de chat cuando hay no leídos; al pulsarlo
   enfoca el agente y abre su hilo.
 - `hc put` con una imagen local la muestra como miniatura clickable.
+- El overlay independiente (460x720) se abre/cierra con
+  `herdr-app do mod.open --name chats`.
+- Los deep links `herdr-chat://<from>/<to>` y los `.jsonl` del store abren el
+  hilo correspondiente.
+- Conversaciones con bots externos (Grok Bot, HAL…):
+  ```sh
+  node ~/.local/share/herdr-mods/src/herdr-chats/bin/log-grokbot.mjs out '{"task_id":"t42","status":"done","agent":"lead","summary":"Todo verde"}'
+  node ~/.local/share/herdr-mods/src/herdr-chats/bin/log-grokbot.mjs in t42 'gracias, adelante'
+  ```
+- El store queda en `~/.local/state/herdr-chats/index.json` y
+  `threads/*.jsonl`, consultable con `jq`. Solo se guardan cuerpos de mensajes
+  (nunca webhooks, claves ni headers), truncados a 4000 caracteres.
 - Overrides: `HERDR_CHATS_DISABLE=1`, `HERDR_CHATS_DIR=…`,
-  `HERDR_CHATS_REAL_HC=…`.
+  `HERDR_CHATS_REAL_HC=…`, `HERDR_CHATS_ASYNC=1`, `HERDR_CHATS_SYNC=1`.
 
 **Ojo:** los participantes se separan por `address@pid` del proceso agente en
 primer plano: reiniciar el agente no hereda el hilo viejo. Los comandos `hc` que
@@ -429,8 +442,10 @@ responde en milisegundos y te devuelve a la sesión correcta.
   `ai-artifacts/chat/<timestamp>-<agente>.md` y la abre en Files.
 - `--agent <harness>`, `--cwd`, `--limit` y `--no-sync` en el CLI.
 
-**Ojo (Linux):** `y` usa `pbcopy`; en Linux falla salvo que exista un shim
-`pbcopy` (por ejemplo hacia `wl-copy`). `w` sí funciona.
+**Ojo (Linux):** `y` usa `pbcopy`; el setup instala un shim en
+`~/.local/bin/pbcopy` que copia con `wl-copy` (o `xclip`/`xsel`). Las
+notificaciones del bridge usan `osascript`; el shim las convierte en
+`notify-send`. `w` funciona igual.
 
 ---
 
@@ -812,7 +827,9 @@ Review sin `jin.review`). El tutorial principal (casos 1–17) no los necesita.
 | Mentions: abrir con app por defecto, previews con `sips`, sonido | No |
 | Chats: shim y hilos | Sí |
 | Pilot: skills, sesiones, Plannotator, editor de terminal | Sí |
-| Pilot: copiar última respuesta (`pbcopy`) y notificaciones | No |
+| Pilot: copiar última respuesta (`pbcopy`) | Sí, con el shim del setup |
+| Pilot/Plannotator: notificaciones | Sí, con el shim `osascript` → `notify-send` |
+| Mentions: sonido | No (JXA no se emula) |
 | Plannotator: review/annotate/Inbox | Sí |
 | Atajos `cmd-*` | Super en Linux; usa alias `ctrl-alt-*` cuando existan |
 
