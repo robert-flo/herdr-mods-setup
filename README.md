@@ -3,34 +3,93 @@
 Instalador idempotente y actualizador automático de los mods de [Herdr App](https://herdr.dev)
 para este equipo.
 
+Una sola orden deja el entorno configurado y se puede repetir sin miedo: no
+duplica symlinks, no pisa atajos existentes y respalda lo que reemplaza.
+
 ## Qué instala
 
 | Componente | Origen | Cómo queda instalado |
 |---|---|---|
-| Herdr Inbox | [iurysza/herdr-inbox](https://github.com/iurysza/herdr-inbox) | layout `herdr-t3` + mods `t3-*` |
+| Herdr Inbox | [iurysza/herdr-inbox](https://github.com/iurysza/herdr-inbox) | layout `herdr-t3` + mods `t3-*` en `~/.config/herdr-app` |
 | Herdr Mentions | [iurysza/herdr-mentions](https://github.com/iurysza/herdr-mentions) | `mods/mentions` (symlink al checkout gestionado) |
 | Herdr Chats | [iurysza/herdr-chats](https://github.com/iurysza/herdr-chats) | `mods/chats` + shim `hc` en el `PATH` |
 | Herdr Pilot | [iurysza/herdr-pilot](https://github.com/iurysza/herdr-pilot) | `mods/pilot` (symlink) + atajos |
 | Plannotator | [plannotator.ai](https://plannotator.ai/) | binario `plannotator` en `~/.local/bin` |
 
+Los checkouts fuente viven en `~/.local/share/herdr-mods/src` (configurable con
+`HERDR_MODS_SRC`). El estado y los respaldos, en `~/.local/share/herdr-mods`.
+
+## Requisitos
+
+- `herdr-app` instalado y, para cambiar el layout, la app abierta.
+- `git`, `jq`, `rsync`, `curl`.
+- Node.js 22.5 o superior (Pilot usa `node:sqlite`).
+- Opcional: `gh` para consultar la última versión de Plannotator y evitar
+  reinstalarlo cuando ya está al día.
+
 ## Uso
 
 ```sh
 ./install.sh              # instala o actualiza todo (idempotente)
-./install.sh --check      # solo verifica el estado
-./install.sh --no-update  # reinstala desde los checkouts locales sin hacer git pull
-./install.sh --timer      # instala un timer de systemd para actualizar a diario
+./install.sh --check      # solo verifica el estado, no cambia nada
+./install.sh --no-update  # reinstala desde los checkouts locales, sin git pull
+./install.sh --timer      # instala/actualiza el timer diario de systemd --user
+./install.sh --quiet      # solo errores (lo usa el timer)
 ```
+
+Opciones útiles: `--no-switch-layout`, `--skip-plannotator`,
+`--force-plannotator`, `--no-timer`.
 
 Cada ejecución:
 
-1. Sincroniza los checkouts gestionados en `~/.local/share/herdr-mods/src`.
-2. Reinstala los mods sin duplicar symlinks ni entradas de configuración.
-3. Fusiona los atajos nuevos sin pisar los que ya existan.
-4. Respalda `keys.json` / layouts antes de tocarlos.
-5. Verifica cada mod con `herdr-app check` y escribe un estado en
+1. Sincroniza los checkouts gestionados con `origin/main` (`git fetch` +
+   `reset --hard`).
+2. Instala Mentions y Pilot como symlinks; Inbox y Chats con sus propios
+   instaladores.
+3. Fusiona atajos nuevos sin pisar los que ya existan.
+4. Añade el directorio del shim `hc` al `PATH` en `~/.bashrc`, `~/.zshrc` y/o
+   `~/.config/fish/config.fish` (bloque gestionado).
+5. Instala o actualiza Plannotator si hay una versión nueva.
+6. Activa el layout `herdr-t3` si no lo está.
+7. Verifica cada mod con `herdr-app check` y escribe el resultado en
    `~/.local/share/herdr-mods/state.json`.
 
-Los checkouts y respaldos viven fuera de este repo. Nada del script borra
-configuración personal: si un destino no es suyo, lo mueve a respaldo antes de
-reemplazarlo.
+## Actualizaciones automáticas
+
+`--timer` crea `herdr-mods-setup.timer`, que ejecuta el instalador a diario:
+
+```sh
+systemctl --user list-timers herdr-mods-setup.timer
+systemctl --user start herdr-mods-setup.service   # forzar una actualización
+journalctl --user -u herdr-mods-setup.service -n 50
+systemctl --user disable --now herdr-mods-setup.timer  # desactivar
+```
+
+Como los checkouts se enlazan por symlink, los cambios de Mentions/Pilot se ven
+en caliente; Inbox/Chats se recopian en cada pasada.
+
+## Idempotencia, respaldos y recuperación
+
+- Repetir el script no cambia nada si todo está al día (mismos hashes en
+  `keys.json` y en el layout).
+- Antes de reemplazar algo que no es suyo, se copia a
+  `~/.local/share/herdr-mods/backups/<fecha>/` (se conservan los 10 últimos).
+- Un lock (`flock`) impide dos ejecuciones simultáneas.
+- Para deshacer: desactiva el timer, borra los symlinks `mods/mentions` y
+  `mods/pilot`, desinstala los mods `t3-*`/`chats` y restaura el respaldo de
+  `keys.json`/`layouts/` que corresponda.
+
+## Estructura
+
+```text
+install.sh   instalador/actualizador idempotente
+README.md    este documento
+```
+
+## Notas
+
+- Los mods están pensados originalmente para macOS: algunas acciones concretas
+  usan `open`/`sips`. En Linux el resto (paneles, navegación, atajos y
+  verificación `herdr-app check`) funciona.
+- Plannotator se instala desde el instalador oficial de
+  `https://plannotator.ai/install.sh`, nunca desde una copia propia.
