@@ -87,8 +87,12 @@ en caliente; Inbox/Chats se recopian en cada pasada.
 
 ```text
 install.sh   instalador/actualizador idempotente
+tutorial.md  tutorial de uso: 17 flujos completos + extras, chuleta y diagnóstico
 README.md    este documento
 ```
+
+Empieza por [tutorial.md](tutorial.md) si quieres aprender el ecosistema a base
+de ejemplos de 0 a 1.
 
 ## Notas
 
