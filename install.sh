@@ -116,8 +116,12 @@ sync_repo() {
   dir="$SRC_DIR/$name"
   if [ -d "$dir/.git" ]; then
     if [ "$DO_UPDATE" = 1 ]; then
-      git -C "$dir" fetch --depth 1 origin main --quiet
-      git -C "$dir" reset --hard --quiet FETCH_HEAD
+      if git -C "$dir" fetch --depth 1 origin main --quiet &&
+         git -C "$dir" reset --hard --quiet FETCH_HEAD; then
+        :
+      else
+        warn "  no pude actualizar $name (¿sin red?); uso el checkout local"
+      fi
     fi
   else
     mkdir -p "$SRC_DIR"
@@ -286,8 +290,13 @@ install_plannotator() {
   fi
   script="$STATE_HOME/cache/install-plannotator.sh"
   mkdir -p "$(dirname "$script")"
-  curl -fsSL "$PLANNOTATOR_URL" -o "$script"
-  bash "$script" --non-interactive
+  if ! curl -fsSL "$PLANNOTATOR_URL" -o "$script"; then
+    warn "  no pude descargar el instalador de Plannotator; sigo con el resto"
+    return 0
+  fi
+  if ! bash "$script" --non-interactive; then
+    warn "  el instalador de Plannotator falló; sigo con el resto"
+  fi
 }
 
 install_inbox() {

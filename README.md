@@ -65,6 +65,10 @@ journalctl --user -u herdr-mods-setup.service -n 50
 systemctl --user disable --now herdr-mods-setup.timer  # desactivar
 ```
 
+El timer ejecuta el script desde la ruta actual del repositorio: si mueves el
+repo, vuelve a ejecutar `./install.sh --timer`. Corre mientras tu sesión de
+usuario esté activa (no hace falta `loginctl enable-linger` en un escritorio).
+
 Como los checkouts se enlazan por symlink, los cambios de Mentions/Pilot se ven
 en caliente; Inbox/Chats se recopian en cada pasada.
 
