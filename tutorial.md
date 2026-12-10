@@ -32,14 +32,17 @@ Dos ideas que explican casi todo:
 
 ### Convenciones de teclas
 
-- `⌘` es la tecla **Super** en Linux (la tecla Windows). La configuración de
-  Herdr la llama `cmd`.
-- `⌥` = Alt, `⇧` = Shift, `⌃` = Ctrl.
+- Escribo cada atajo como `⌘⇧H · Super+Shift+H`: **a la izquierda lo que usa
+  el mod (macOS), a la derecha lo que pulsas en Linux**.
+- `⌘` es la tecla **Super** en Linux (la tecla Windows); la configuración de
+  Herdr la llama `cmd`. `⌥` = Alt, `⇧` = Shift, `⌃` = Ctrl en ambos sistemas.
+- Los nombres entre paréntesis como `cmd-shift-h` son los de `keys.json`: en
+  Linux siguen diciendo `cmd`, pero se pulsan con **Super**.
 - Muchos atajos del layout tienen **alias** con `ctrl-alt-*` pensados para
-  Linux/Windows; los indico solo cuando existen.
+  Linux/Windows; los indico cuando existen (y están todos en el Apéndice A).
 - Cuando el foco está dentro de un agente, las teclas normales van al agente.
-  Para mandar un atajo a Herdr, el atajo debe estar en `keys.json` (los `⌘…`,
-  `ctrl-alt-…` son atajos de la app, no del agente).
+  Para mandar un atajo a Herdr, el atajo debe estar en `keys.json` (los
+  `⌘… · Super+…`, `ctrl-alt-…` son atajos de la app, no del agente).
 - El prefijo `ctrl+space` es del **CLI de Herdr**, no de la app. No lo busques
   aquí.
 
@@ -75,7 +78,7 @@ herdr-app shot /tmp/a.png # captura de la ventana, útil para depurar
 
 **Pasos**
 
-1. Pulsa `⌘⇧H` (`cmd-shift-h`) → vas a **Home**.
+1. Pulsa `⌘⇧H · Super+Shift+H` (`cmd-shift-h`) → vas a **Home**.
 2. Pulsa `ctrl-shift-n` → crea un **espacio nuevo** con su primer tab y terminal.
    (El botón **New space** de la sidebar hace lo mismo.)
 3. En ese terminal escribe tu agente y pulsa Enter:
@@ -86,16 +89,16 @@ herdr-app shot /tmp/a.png # captura de la ventana, útil para depurar
 4. Mira la sidebar izquierda (**Inbox**): el agente aparece como card.
 5. Escribe algo en el agente: "implementa un hola mundo en Rust" y observa el
    estado cambiar.
-6. Pulsa `⌘]` y `⌘[` para saltar entre cards, y `⌘⇧H` para volver a Home.
+6. Pulsa `⌘] · Super+]` y `⌘[ · Super+[` para saltar entre cards, y `⌘⇧H · Super+Shift+H` para volver a Home.
 
 **Resultado:** una card por agente con su marca de estado: círculo discontinuo
 mientras trabaja, `!` cuando te necesita, punto cuando terminó.
 
 **Variantes**
 
-- `⌘T` (`cmd-t`) con foco en el terminal abre un tab nuevo en el espacio actual.
-- `⌘1…9` salta al tab n; `ctrl-1…9` (o `ctrl-alt-shift-1…9`) salta al espacio n.
-- Si abres Settings (`⌘⇧,`) y pones **Home shows → Terminal**, Home se convierte
+- `⌘T · Super+T` (`cmd-t`) con foco en el terminal abre un tab nuevo en el espacio actual.
+- `⌘1…9 · Super+1…9` salta al tab n; `ctrl-1…9` (o `ctrl-alt-shift-1…9`) salta al espacio n.
+- Si abres Settings (`⌘⇧, · Super+Shift+,`) y pones **Home shows → Terminal**, Home se convierte
   en un shell: empieza un agente ahí y Home pasa a ser un espacio normal.
 
 **Ojo:** si ves que las teclas escriben en el agente en vez de moverse, es que
@@ -114,10 +117,10 @@ terminando, uno esperando respuesta y uno trabajando.
 
 **Pasos**
 
-1. Abre el agente terminado (`⌘]` hasta su card, Enter o click).
-2. Pulsa `⌘⇧S` (`cmd-shift-s`) → **Settle**. El agente se archiva y aterrizas en
+1. Abre el agente terminado (`⌘] · Super+]` hasta su card, Enter o click).
+2. Pulsa `⌘⇧S · Super+Shift+S` (`cmd-shift-s`) → **Settle**. El agente se archiva y aterrizas en
    Home (por defecto). Nuevo trabajo del agente lo devuelve.
-3. Pulsa `⌘⇧Z` (`cmd-shift-z`) antes de 5 s → **Undo** lo trae de vuelta.
+3. Pulsa `⌘⇧Z · Super+Shift+Z` (`cmd-shift-z`) antes de 5 s → **Undo** lo trae de vuelta.
 4. Haz hover sobre otra card y pulsa el reloj → elige un tiempo de **Snooze**.
    La card se va a la repisa *Snoozed*; al despertar vuelve marcada `Woke`
    hasta que la mires.
@@ -134,9 +137,9 @@ las repisas **Settled**/**Snoozed**/**Working** plegadas.
 **Variantes**
 
 - Click en `✓ Settle` y luego moverte por varias filas → settle en cadena (sweep).
-- `⌘⇧,` → **After putting away → Next card**: en vez de Home, tras cada settle
+- `⌘⇧, · Super+Shift+,` → **After putting away → Next card**: en vez de Home, tras cada settle
   se abre la siguiente card.
-- `⌘⇧L` cambia a **Lists**: allí Settle no hace nada (Settle/Snooze es de Inbox).
+- `⌘⇧L · Super+Shift+L` cambia a **Lists**: allí Settle no hace nada (Settle/Snooze es de Inbox).
 - Click derecho en la card ofrece además Rename, Copy address, Send back al
   padre y Close pane.
 
@@ -153,7 +156,7 @@ el pin. Un agente que necesita input no se puede snoozear.
 
 **Pasos**
 
-1. Pulsa `⌘K` (`cmd-k`) → abre el popover **Filter**.
+1. Pulsa `⌘K · Super+K` (`cmd-k`) → abre el popover **Filter**.
 2. Arriba elige **Grouping → Status**. Las cards se agrupan por estado.
 3. Elige **Ordering → Updated**.
 4. En **Filters** activa **Not seen** y escribe algo en **Title…** (o pulsa `/`
@@ -174,8 +177,8 @@ lo que elegiste.
 - Click en la opción activa de Grouping → quita el agrupado (`None`).
 - **Updated** incluye buckets por día (hoy, ayer, 3 días) y **Custom range…**.
 - El estado de filtros/agrupación/orden es **compartido** entre Inbox y Lists:
-  cambia de vista con `⌘⇧L` y sigue igual.
-- `⌘]`/`⌘[` recorren solo las filas visibles (respetan filtros y secciones
+  cambia de vista con `⌘⇧L · Super+Shift+L` y sigue igual.
+- `⌘] · Super+]`/`⌘[ · Super+[` recorren solo las filas visibles (respetan filtros y secciones
   plegadas).
 
 **Ojo:** `Mark unread` no aparece en agentes ocupados; solo en idle que
@@ -192,10 +195,10 @@ ramas, no por atención.
 
 **Pasos**
 
-1. `⌘⇧L` (`cmd-shift-l`) → cambia **Inbox ↔ Lists**.
+1. `⌘⇧L · Super+Shift+L` (`cmd-shift-l`) → cambia **Inbox ↔ Lists**.
 2. En **Spaces** verás cada espacio con su repo, rama y ahead/behind cuando no
    es lo normal; los worktrees aparecen plegados bajo su repo.
-3. `⌘]` / `⌘[` recorren la lista visible; `ctrl-1…9` salta al espacio n.
+3. `⌘] · Super+]` / `⌘[ · Super+[` recorren la lista visible; `ctrl-1…9` salta al espacio n.
 4. Click derecho en una fila de espacio → **New tab**, **Rename**, **Copy path**,
    **New worktree**, **Open worktree**, **Remove worktree**, **Close**.
 5. Haz hover sobre el icono de worktree junto a la rama → muestra directorio y
@@ -207,7 +210,7 @@ ramas, no por atención.
    cards remotas llevan su marca; hover muestra el nombre de la máquina.
 
 **Resultado:** navegas por estructura (espacios/repos/worktrees) en vez de por
-urgencia, con los mismos `⌘]`/`⌘[`.
+urgencia, con los mismos `⌘] · Super+]`/`⌘[ · Super+[`.
 
 **Variantes**
 
@@ -229,8 +232,8 @@ terminal.
 
 **Pasos**
 
-1. Con foco en el terminal del proyecto: `⌘⇧E` (`cmd-shift-e`) abre el panel en
-   **Files** (o ciérralo si ya está en Files). `⌘⌥B` muestra/oculta el panel en
+1. Con foco en el terminal del proyecto: `⌘⇧E · Super+Shift+E` (`cmd-shift-e`) abre el panel en
+   **Files** (o ciérralo si ya está en Files). `⌘⌥B · Super+Alt+B` muestra/oculta el panel en
    la última superficie.
 2. En el árbol: flechas/`Home`/`End` mueven, `Enter`/`Space` abre/cierra. Click
    en una carpeta la despliega; un archivo abre su contenido a la izquierda y
@@ -243,7 +246,7 @@ terminal.
    Enter. Puedes arrastrar un archivo local a un terminal remoto; una carpeta no
    se puede subir.
 6. Redimensiona el árbol arrastrando su borde izquierdo.
-7. `⌘W` en el panel cierra el tab activo del panel, no el terminal.
+7. `⌘W · Super+W` en el panel cierra el tab activo del panel, no el terminal.
 
 **Resultado:** panel y terminal trabajando juntos: abres el archivo, copias o
 pegas la ruta, y sigues en el mismo espacio.
@@ -272,7 +275,7 @@ agente activo mencionó o modificó, y saltar a ellos.
 
 **Pasos**
 
-1. Con el agente enfocado, abre el panel derecho y desde `⌘T` en el panel elige
+1. Con el agente enfocado, abre el panel derecho y desde `⌘T · Super+T` en el panel elige
    **Mentions** (`M`). También puedes abrirlo como overlay con
    `herdr-app do mod.open --name mentions`.
 2. Observa la lista: se refresca cada 4 s leyendo hasta 30 turnos de la sesión
@@ -327,7 +330,7 @@ Chats primero en el `PATH` (`which hc` debe apuntar a
 4. Adjunta un archivo desde el lead:
    > Ejecuta `hc put t2 ./informe.md`.
    El siguiente mensaje del lead lo llevará adjunto (ventana de 15 s).
-5. Abre el panel **Chats** (`⌘T` en el panel → `C`) o el overlay:
+5. Abre el panel **Chats** (`⌘T · Super+T` en el panel → `C`) o el overlay:
    `herdr-app do mod.open --name chats`.
 6. Dentro del hilo:
    - `p` → peek del peer en un overlay flotante.
@@ -373,14 +376,14 @@ no son `send`/`put` pasan directo al binario real.
 
 **Pasos**
 
-1. `⌘⇧K` (`cmd-shift-k`) → abre **Pilot** sobre el terminal enfocado.
+1. `⌘⇧K · Super+Shift+K` (`cmd-shift-k`) → abre **Pilot** sobre el terminal enfocado.
 2. Pulsa `k` → skills.
 3. Escribe para filtrar (fuzzy). `Tab` / `⇧Tab` cambian de categoría.
 4. `Enter` abre la vista de detalle; `j/k` hace scroll; `Esc` vuelve.
 5. Con una skill seleccionada:
    - `⇧Enter` → inserta el trigger de la skill al inicio del input del
      terminal, **sin borrar tu borrador** y sin enviar.
-   - `⌘Enter` → inserta el trigger y lo envía junto con el borrador.
+   - `⌘Enter · Super+Enter` → inserta el trigger y lo envía junto con el borrador.
    - `⌃E` → abre `$EDITOR` (editor de terminal en overlay o GUI directa).
    - `⌃O` → abre en Herdr Files.
 6. `Esc` retrocede una pantalla; desde el menú inicial cierra Pilot.
@@ -418,13 +421,13 @@ que estés en la carpeta del proyecto correcta.
 
 **Pasos**
 
-1. `⌘⇧K` → `c` (**Chats**).
+1. `⌘⇧K · Super+Shift+K` → `c` (**Chats**).
 2. Escribe una palabra que recuerdes. La búsqueda es BM25 con snippets
    resaltados.
 3. `Tab` / `⇧Tab` cambia el alcance: carpeta actual → harness → todas.
 4. `Enter` retoma la sesión en un tab nuevo; `⇧Enter` la abre en un split a la
    derecha.
-5. Vuelve a `⌘⇧K` y pulsa `s` (submenú de sesión):
+5. Vuelve a `⌘⇧K · Super+Shift+K` y pulsa `s` (submenú de sesión):
    - `s` resume, `n` nueva, `c` compacta, `q` sale del agente.
 6. Prueba también el CLI:
    ```sh
@@ -465,13 +468,13 @@ notificaciones del bridge usan `osascript`; el shim las convierte en
    printf 'hola\nmundo\n' > hola.txt
    ```
 2. Abre un terminal en esa carpeta dentro de Herdr.
-3. `⌘⇧K` → `r` (**Review**). Se lanza `plannotator review --json` y se abre la
+3. `⌘⇧K · Super+Shift+K` → `r` (**Review**). Se lanza `plannotator review --json` y se abre la
    revisión en el navegador.
 4. Anota el diff (comentarios por línea, sugerencias), decide y envía.
 5. El bridge (en segundo plano) devuelve el feedback al terminal enfocado con
    `hc send`: lo verás escrito ahí, como si lo hubieras tecleado.
-6. `⌘⇧K` → `a` (**Annotate last**) anota la última respuesta del agente.
-7. `⌘⇧K` → `p` abre el submenú de Plannotator: modos de diff (`r` cambios
+6. `⌘⇧K · Super+Shift+K` → `a` (**Annotate last**) anota la última respuesta del agente.
+7. `⌘⇧K · Super+Shift+K` → `p` abre el submenú de Plannotator: modos de diff (`r` cambios
    actuales, `u` uncommitted, `c` último commit, `b` rama, `m` merge-base) y
    `i` Inbox / `a` Archive.
 
@@ -481,7 +484,7 @@ exactamente tus anotaciones estructuradas.
 **Variantes**
 
 - El bridge es detached: cerrar el overlay de Pilot no interrumpe la revisión.
-- `⌘⇧K` → `r` en un espacio remoto manda el patch por `hc` a esa máquina.
+- `⌘⇧K · Super+Shift+K` → `r` en un espacio remoto manda el patch por `hc` a esa máquina.
 
 **Ojo:** `annotate-last` necesita una sesión de agente con una última respuesta;
 en un shell pelado no hay nada que anotar. En Linux `plannotator` abre el
@@ -547,7 +550,7 @@ sub-agentes.
 
 **Pasos**
 
-1. `⌘P` (`cmd-p`) → **Go to**. Verás una fila por pane (agentes, programas,
+1. `⌘P · Super+P` (`cmd-p`) → **Go to**. Verás una fila por pane (agentes, programas,
    shells), nombrada como su header. Los panes usados hace poco van primero;
    el actual va al final.
 2. Escribe `lazygit` o el nombre de un agente y `Enter`.
@@ -567,7 +570,7 @@ mismo sitio donde estás.
 - El contador se tiñe cuando algún sub-agente te necesita y muestra un icono de
   trabajo mientras alguno trabaja; el tooltip dice cuántos te necesitan y
   cuántos trabajan.
-- `⌘W` cierra tab (con confirmación si hay programa corriendo) y `⌘⇧W` cierra
+- `⌘W · Super+W` cierra tab (con confirmación si hay programa corriendo) y `⌘⇧W · Super+Shift+W` cierra
   pane; los alias `ctrl-alt-shift-x` / `ctrl-alt-x` existen en Linux.
 
 **Ojo:** con un diálogo/menú abierto, esas teclas cierran el diálogo primero.
@@ -582,7 +585,7 @@ mismo sitio donde estás.
 
 **Pasos**
 
-1. Pulsa el botón de menú cuadrado del header o `⌘⇧B` (`cmd-shift-b`) →
+1. Pulsa el botón de menú cuadrado del header o `⌘⇧B · Super+Shift+B` (`cmd-shift-b`) →
    **Details**.
 2. Recorre las filas con `↑/↓`, dentro de una fila con `←/→`, `Enter` pulsa,
    `Esc` cierra y devuelve el foco al terminal.
@@ -618,7 +621,7 @@ razón. Actions y Review (si está el extra) sí funcionan.
 **Pasos**
 
 1. Settle dos agentes (caso 2).
-2. `⌘⇧R` (`cmd-shift-r`) o `ctrl-alt-r` → **Clean up**.
+2. `⌘⇧R · Super+Shift+R` (`cmd-shift-r`) o `ctrl-alt-r` → **Clean up**.
 3. Verás bloques separados:
    - **Settled**: agentes top-level archivados.
    - **Idle shells**: shells esperando fuera del tab actual.
@@ -658,7 +661,7 @@ razón. Actions y Review (si está el extra) sí funcionan.
 3. Quita un proyecto recordado con su `×` o `ctrl-d` (el menú no se cierra).
 4. En un espacio git: click derecho en su fila → **New worktree**. Nombra la
    rama/worktree y abre un espacio nuevo sobre el checkout.
-5. Vuelve a Lists (`⌘⇧L`): el worktree aparece plegado bajo su repo. `Remove
+5. Vuelve a Lists (`⌘⇧L · Super+Shift+L`): el worktree aparece plegado bajo su repo. `Remove
    worktree` lo elimina.
 6. Conecta otra máquina desde Settings de Herdr. En Lists los espacios se
    agrupan por máquina; en New, el botón **New space** pregunta dónde.
@@ -668,8 +671,8 @@ razón. Actions y Review (si está el extra) sí funcionan.
 **Variantes**
 
 - `ctrl-shift-n` crea un espacio directo en la máquina actual; en macOS la app
-  también ofrece `⌘N` para lo mismo sin diálogo.
-- `⌘T` con foco en terminal crea un tab en el espacio actual; en Home abre New.
+  también ofrece `⌘N · Super+N` para lo mismo sin diálogo.
+- `⌘T · Super+T` con foco en terminal crea un tab en el espacio actual; en Home abre New.
 - Un proyecto offline avisa que su máquina no está disponible.
 
 **Ojo:** las rutas de worktree remotas deben ser absolutas, `~` o empezar por `~/`.
@@ -684,12 +687,12 @@ razón. Actions y Review (si está el extra) sí funcionan.
 
 **Pasos**
 
-1. `⌘⇧,` (`cmd-shift-,`) → Settings del layout.
+1. `⌘⇧, · Super+Shift+,` (`cmd-shift-,`) → Settings del layout.
 2. Prueba:
    - **After putting away**: `Home` vs `Next card`.
    - **Home shows**: `Default` (página), `Terminal` (shell en tu home) o un mod
      propio con `"home": true` en su `mod.json`.
-   - **Sidebar shows**: Inbox vs Lists (lo mismo que `⌘⇧L`).
+   - **Sidebar shows**: Inbox vs Lists (lo mismo que `⌘⇧L · Super+Shift+L`).
 3. Cambia el tema desde Settings o en `settings.json`:
    ```json
    { "theme": { "light": "catppuccin-latte", "dark": "catppuccin-mocha" } }
@@ -707,8 +710,8 @@ las actualizaciones.
 **Variantes**
 
 - Un mod puede ser Home: pon `"home": true` en su `mod.json`.
-- Panel derecho: `⌘⌥B` lo muestra/oculta; cada espacio recuerda sus tabs.
-- `⌘-` / `⌘+` / `⌘0` ajustan el zoom de la ventana (en `keys.json` global:
+- Panel derecho: `⌘⌥B · Super+Alt+B` lo muestra/oculta; cada espacio recuerda sus tabs.
+- `⌘- · Super+-` / `⌘+ · Super++` / `⌘0 · Super+0` ajustan el zoom de la ventana (en `keys.json` global:
   `ctrl--`, `ctrl-+`, `ctrl-0`).
 
 **Ojo:** el updater del Inbox conserva tema, pins, settled, settings y proyectos; pierde tus ediciones a mano de los archivos que sobrescribe.
@@ -723,9 +726,9 @@ las actualizaciones.
 
 **Pasos**
 
-1. Cierra un tab con un agente corriendo: `⌘W` (`ctrl-alt-shift-x`) → pide
+1. Cierra un tab con un agente corriendo: `⌘W · Super+W` (`ctrl-alt-shift-x`) → pide
    confirmación. Un tab vacío se cierra directo.
-2. Cierra un pane: `⌘⇧W` (`ctrl-alt-x`).
+2. Cierra un pane: `⌘⇧W · Super+Shift+W` (`ctrl-alt-x`).
 3. Actualiza todo el ecosistema:
    ```sh
    cd ~/Projects/herdr-mods-setup
@@ -790,30 +793,35 @@ Review sin `jin.review`). El tutorial principal (casos 1–17) no los necesita.
 
 # Apéndice A · Chuleta de atajos
 
-| Atajo | Acción | Alias Linux |
+| Acción | macOS | Linux |
 |---|---|---|
-| `⌘⇧H` | Home | |
-| `⌘T` | nuevo tab (o New en Home) | `ctrl-alt-c` |
-| `⌘1…9` | tab n | `ctrl-alt-1…9` |
-| `⌘]` / `⌘[` | siguiente/anterior agente o tab | `ctrl-shift-]` / `ctrl-shift-[` |
-| `⌘⇧L` | Inbox ↔ Lists | |
-| `⌘K` | filtros/agrupación/orden | |
-| `⌘P` | Go to pane | |
-| `⌘⇧S` | Settle | |
-| `⌘⇧Z` | Undo | |
-| `⌘⇧E` | panel Files | |
-| `⌘⇧G` | panel Review | |
-| `⌘⌥B` | mostrar/ocultar panel | |
-| `⌘⇧R` | Clean up | `ctrl-alt-r` |
-| `⌘⇧B` | Details | |
-| `⌘⇧,` | Settings del layout | |
-| `⌘W` | cerrar tab | `ctrl-alt-shift-x` |
-| `⌘⇧W` | cerrar pane | `ctrl-alt-x` |
-| `⌘⇧K` | Pilot | |
-| `⌃Tab` / `⌃⇧Tab` (panel) | siguiente/anterior superficie | |
-| `ctrl-shift-n` | nuevo espacio | |
-| `ctrl-shift-t` | nuevo tab | |
-| `alt-h/j/k/l` | foco entre panes | |
+| Home | `⌘⇧H` | `Super+Shift+H` |
+| Nuevo tab (o New en Home) | `⌘T` | `Super+T` (o `ctrl-alt-c`) |
+| Tab n | `⌘1…9` | `Super+1…9` (o `ctrl-alt-1…9`) |
+| Siguiente agente o tab | `⌘]` | `Super+]` (o `ctrl-shift-]`) |
+| Anterior agente o tab | `⌘[` | `Super+[` (o `ctrl-shift-[`) |
+| Inbox ↔ Lists | `⌘⇧L` | `Super+Shift+L` |
+| Filtros / agrupación / orden | `⌘K` | `Super+K` |
+| Go to pane | `⌘P` | `Super+P` |
+| Settle | `⌘⇧S` | `Super+Shift+S` |
+| Undo | `⌘⇧Z` | `Super+Shift+Z` |
+| Panel Files | `⌘⇧E` | `Super+Shift+E` |
+| Panel Review | `⌘⇧G` | `Super+Shift+G` |
+| Mostrar/ocultar panel | `⌘⌥B` | `Super+Alt+B` |
+| Clean up | `⌘⇧R` | `Super+Shift+R` (o `ctrl-alt-r`) |
+| Details | `⌘⇧B` | `Super+Shift+B` |
+| Settings del layout | `⌘⇧,` | `Super+Shift+,` |
+| Cerrar tab | `⌘W` | `Super+W` (o `ctrl-alt-shift-x`) |
+| Cerrar pane | `⌘⇧W` | `Super+Shift+W` (o `ctrl-alt-x`) |
+| Pilot | `⌘⇧K` | `Super+Shift+K` |
+| Siguiente superficie del panel | `⌃Tab` | `Ctrl+Tab` |
+| Anterior superficie del panel | `⌃⇧Tab` | `Ctrl+Shift+Tab` |
+| Espacio n | `ctrl-1…9` | `Ctrl+1…9` (o `ctrl-alt-shift-1…9`) |
+| Espacio siguiente / anterior | `ctrl-shift-pagedown/up` | `Ctrl+Shift+PageDown/PageUp` (o `ctrl-alt-shift-]/[`) |
+| Nuevo espacio (nativo) | `ctrl-shift-n` | `Ctrl+Shift+N` |
+| Nuevo tab (nativo) | `ctrl-shift-t` | `Ctrl+Shift+T` |
+| Foco entre panes | `alt-h/j/k/l` | `Alt+H/J/K/L` |
+| Zoom de pane (nativo) | `ctrl-shift-z` | `Ctrl+Shift+Z` |
 
 # Apéndice B · Qué funciona en Linux
 
@@ -835,7 +843,7 @@ Review sin `jin.review`). El tutorial principal (casos 1–17) no los necesita.
 
 # Apéndice C · Si algo no responde
 
-1. **¿Estoy en el layout correcto?** `⌘⇧L` y `herdr-app status` (debe decir
+1. **¿Estoy en el layout correcto?** `⌘⇧L · Super+Shift+L` y `herdr-app status` (debe decir
    `herdr-t3`).
 2. **¿La tecla llega a la app o al agente?** Haz click fuera del terminal o
    usa el botón equivalente de la UI.
